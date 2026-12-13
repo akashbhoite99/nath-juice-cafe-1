@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   BRAND TOKENS — the ONE place to change colours, fonts and radii.
+   Every value in @theme becomes BOTH:
+     • a CSS variable   →  var(--color-saffron)
+     • a Tailwind class →  bg-saffron, text-maroon, border-cream …
+   ===================================================================== */
+@theme {
+  /* Primary */
+  --color-saffron: #f57c00; /* dominant brand orange */
+  --color-deep-orange: #d84315;
+  /* slightly darker Deep Orange for small text on cream (meets 4.5:1 contrast) */
+  --color-deep-orange-ink: #bf360c;
+  /* Secondary */
+  --color-sunshine: #ffc107;
+  --color-cream: #fff8e1;
+  /* Accent */
+  --color-fresh-green: #4caf50;
+  --color-maroon: #6d1b0e;
+  /* Neutral */
+  --color-charcoal: #333333;
+  --color-light-grey: #f5f5f5;
+  --color-white: #ffffff;
+
+  /* Semantic aliases — use these in components so a rebrand is one edit */
+  --color-brand: var(--color-saffron);
+  --color-ink: var(--color-charcoal); /* body text */
+  --color-heading: var(--color-maroon); /* headings */
+  --color-surface: var(--color-cream); /* page background */
+
+  /* Fonts (loaded in src/app/layout.tsx with next/font) */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-marathi: var(--font-mukta), var(--font-poppins), sans-serif;
+
+  /* Shape & depth */
+  --radius-card: 1.5rem;
+  --shadow-soft: 0 10px 30px -12px rgb(109 27 14 / 0.18);
+  --shadow-lift: 0 18px 40px -14px rgb(216 67 21 / 0.35);
+
+  /* Header height, used for anchor scroll offset */
+  --spacing-header: 4.5rem;
+}
+
+/* Brand gradient as a utility: class="bg-brand-gradient" */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(110deg, #f57c00 0%, #ffc107 60%, #fff8e1 100%);
+}
+
+/* "calm:" variant — styles for the still (no-3D) version of the hero.
+   Applies when the visitor has "reduce motion" on (works from the very
+   first paint, before any JavaScript) OR when the device was found to
+   have no WebGL / be too slow (HeroExperience sets data-tier="static"). */
+@custom-variant calm {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+  &:where([data-tier="static"], [data-tier="static"] *) {
+    @slot;
+  }
+}
+
+/* "short:" variant — wide but very short screens (phones held sideways) */
+@custom-variant short (@media (max-height: 540px) and (min-aspect-ratio: 6/5));
+
+/* Keyboard focus: a clear maroon ring on everything you can tab to */
+:focus-visible {
+  outline: 3px solid var(--color-maroon);
+  outline-offset: 3px;
+}
+
+/* Hero image capture mode (?capture, used by scripts/capture-hero.mjs):
+   everything except the 3D canvas becomes invisible and see-through. */
+html.capture,
+html.capture body {
+  background: transparent !important;
+}
+html.capture body * {
+  visibility: hidden !important;
+}
+html.capture [data-capture],
+html.capture [data-capture] * {
+  visibility: visible !important;
+}
+
+/* Marathi text: add lang="mr" to any element and it switches to Mukta */
+:lang(mr) {
+  font-family: var(--font-marathi);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* anchor links land below the fixed header */
+  scroll-padding-top: var(--spacing-header);
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   .reveal — content gently rises and fades in as it scrolls into view.
+   Pure CSS (no JavaScript). Browsers without scroll-driven animation
+   support, and anyone with "reduce motion" on, simply see it instantly.
+   Uses `opacity` + `translate` only, so there is no layout shift.
+   Put it on a wrapper, not on an element that has its own hover lift.
+   --------------------------------------------------------------------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+  /* same, but only from tablet width up */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
+    .reveal-sm {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
