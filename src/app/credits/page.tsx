@@ -30,8 +30,8 @@ export default function CreditsPage() {
     <Container className="max-w-3xl pt-[calc(var(--spacing-header)+3rem)] pb-20">
       <h1 className="text-4xl font-bold text-heading">Credits</h1>
       <p className="mt-4 text-charcoal/80">
-        Thank you to the photographers and artists whose openly licensed work appears on this site. Menu photos come from Unsplash and were cropped and
-        resized to fit the menu cards.
+        Thank you to the photographers and artists whose openly licensed work appears on this site. Menu photos come from Unsplash and Pexels and were
+        cropped and resized to fit the menu cards.
       </p>
 
       <h2 className="mt-12 text-2xl font-bold text-heading">Menu photos</h2>
@@ -39,9 +39,13 @@ export default function CreditsPage() {
         {photoCredits.map((c) => (
           <li key={c.item} className="py-3 text-sm leading-relaxed text-charcoal/85">
             <span className="font-semibold text-heading">{itemName(c.item)}:</span>{" "}
-            Photo by {c.author} on{" "}
+            Photo by{" "}
+            <a href={c.authorUrl} target="_blank" rel="noopener noreferrer" className={link}>
+              {c.author}
+            </a>{" "}
+            on{" "}
             <a href={c.url} target="_blank" rel="noopener noreferrer" className={link}>
-              Unsplash
+              {c.source}
             </a>{" "}
             (
             <a href={c.licenceUrl} target="_blank" rel="noopener noreferrer license" className={link}>

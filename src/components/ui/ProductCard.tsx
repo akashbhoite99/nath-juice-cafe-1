@@ -24,19 +24,19 @@ export default function ProductCard({ item, showBestSeller = true }: Props) {
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-card bg-white shadow-soft ring-1 ring-saffron/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-      {/* Image */}
-      <div className="relative aspect-[4/3] overflow-hidden">
-        <ProductImage
-          item={item}
-          sizes="(min-width: 1280px) 300px, (min-width: 640px) 45vw, 92vw"
-          className="transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-        />
+      {/* Image (shared 4:3 frame, see ProductImage) */}
+      <ProductImage
+        item={item}
+        sizes="(min-width: 1280px) 300px, (min-width: 640px) 45vw, 92vw"
+        frameClassName="m-3 mb-0"
+        className="transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+      >
         {badge && (
           <span className="absolute top-3 left-3 rounded-full bg-maroon px-3 py-1 text-xs font-semibold text-cream shadow">
             {badge}
           </span>
         )}
-      </div>
+      </ProductImage>
 
       {/* Text */}
       <div className="flex flex-1 flex-col p-5">

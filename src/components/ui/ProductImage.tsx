@@ -1,12 +1,16 @@
 /* =====================================================================
-   ProductImage — shows the item's photo if it has one, otherwise a
-   soft coloured placeholder (using the item's `accent` colour) so the
-   layout looks finished before real photos arrive.
-   The parent must be `relative` and give the size (e.g. aspect-[4/3]).
+   ProductImage — the photo frame used by EVERY menu card.
+   One look everywhere: a 4:3 frame, the same rounded corners, a cream
+   background, and the photo filling it (object-fit: cover, centred).
+   Photos are 1200×900 WebP (4:3), so nothing important is cropped.
+   With no photo it shows a soft coloured placeholder instead (using
+   the item's `accent` colour).
+   Give the frame's width with `frameClassName`; it sets its own height.
    ===================================================================== */
 
 import Image from "next/image";
 import type { MenuItem } from "@/data/menu";
+import type { ReactNode } from "react";
 import { GlassIcon, PlateIcon } from "./Icons";
 import { t } from "@/content/i18n";
 
@@ -14,22 +18,37 @@ type Props = {
   item: MenuItem;
   /** Tells the browser how wide the image shows, so it downloads the right size */
   sizes: string;
+  /** Extra classes for the photo itself (e.g. hover zoom) */
   className?: string;
+  /** Extra classes for the frame (e.g. its width) */
+  frameClassName?: string;
+  /** Anything drawn over the photo (e.g. a badge) */
+  children?: ReactNode;
 };
 
-export default function ProductImage({ item, sizes, className = "" }: Props) {
-  if (item.image) {
-    return (
-      <Image
-        src={item.image}
-        alt={t(item.name)}
-        fill
-        sizes={sizes}
-        className={`object-cover ${className}`}
-      />
-    );
-  }
+/** Shared frame: 4:3, rounded, cream behind the photo */
+const frame = "relative aspect-[4/3] overflow-hidden rounded-2xl bg-cream";
 
+export default function ProductImage({ item, sizes, className = "", frameClassName = "", children }: Props) {
+  return (
+    <div className={`${frame} ${frameClassName}`}>
+      {item.image ? (
+        <Image
+          src={item.image}
+          alt={t(item.name)}
+          fill
+          sizes={sizes}
+          className={`object-cover object-center ${className}`}
+        />
+      ) : (
+        <Placeholder item={item} className={className} />
+      )}
+      {children}
+    </div>
+  );
+}
+
+function Placeholder({ item, className }: { item: MenuItem; className: string }) {
   const Icon = item.category === "cafe" ? PlateIcon : GlassIcon;
   return (
     <div

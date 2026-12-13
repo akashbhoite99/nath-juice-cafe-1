@@ -13,9 +13,10 @@
    • New item:         copy any block, give it a unique `id`.
 
    ⚠ ALL PRICES BELOW ARE PLACEHOLDERS — replace with your real prices.
-   ⚠ PHOTOS: each is cut out onto the same cream background (see CREDITS.md).
-     Some are the cafe's own, the rest Unsplash stock — when you replace one,
-     remove its entry from photoCredits in src/data/credits.ts.
+   ⚠ PHOTOS: all are stock photos (Unsplash / Pexels, see CREDITS.md),
+     1200×900 WebP (4:3). To use your own: save it as 4:3, put it in
+     public/images/menu/ with the same name, and delete its entry from
+     photoCredits in src/data/credits.ts.
    ===================================================================== */
 
 import type { Localized } from "@/content/i18n";

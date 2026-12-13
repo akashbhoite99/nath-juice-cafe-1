@@ -24,13 +24,12 @@ export default function CafeMenu() {
           return (
             <li key={item.id} className="reveal">
               <article className="group flex h-full items-stretch gap-4 rounded-card bg-cream/[0.06] p-3 ring-1 ring-cream/10 transition duration-300 hover:bg-cream/10 hover:ring-sunshine/40 motion-reduce:transition-none sm:gap-5">
-                <div className="relative w-28 shrink-0 overflow-hidden rounded-2xl sm:w-36">
-                  <ProductImage
-                    item={item}
-                    sizes="144px"
-                    className="transition duration-500 group-hover:scale-105 motion-reduce:transition-none"
-                  />
-                </div>
+                <ProductImage
+                  item={item}
+                  sizes="144px"
+                  frameClassName="w-28 shrink-0 self-center sm:w-36"
+                  className="transition duration-500 group-hover:scale-105 motion-reduce:transition-none"
+                />
                 <div className="flex min-w-0 flex-1 flex-col py-1 pr-2">
                   <div className="flex items-baseline gap-3">
                     <h3 className="font-semibold text-cream sm:text-lg">{name}</h3>

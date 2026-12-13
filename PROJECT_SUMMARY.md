@@ -123,7 +123,6 @@ The places to edit content are:
 
 **Tools used outside `package.json`**
 - `sharp` comes with Next.js. The image scripts use it.
-- The menu-photo cut-outs were made with `rembg` (MIT licence) in a separate Python environment, outside the project. The website does not need it.
 
 All dependencies are free and open-source. There are no paid APIs and no API keys.
 
@@ -216,7 +215,7 @@ All dependencies are free and open-source. There are no paid APIs and no API key
 | `data/menu.ts` | All 19 menu items: name, description, price, category, best-seller flag, image |
 | `data/reviews.ts` | Six sample reviews |
 | `data/features.ts` | "Why choose us" points |
-| `data/credits.ts` | Credits for 3D models (none yet) and menu photos (14 Unsplash entries) |
+| `data/credits.ts` | Credits for 3D models (none yet) and menu photos (19 entries: Unsplash and Pexels) |
 | `hooks/useQualityTier.ts` | Picks high, lite or static once on the device (or from `?tier=`) |
 | `lib/progress.ts` | `heroState {target, current, pointer}`: a plain mutable object read every frame |
 | `lib/loading.ts` | Tiny progress store (0 → 1) for the loading screen, read with `useSyncExternalStore` |
@@ -281,27 +280,26 @@ All dependencies are free and open-source. There are no paid APIs and no API key
 | `public/images/hero-milkshake.webp` | 74 KB | Still hero (no-3D version), captured from the 3D scene by `capture-hero.mjs` |
 | `public/logo-512.webp` | 68 KB | Logo for the loading screen |
 | `public/logo.webp` | 26 KB | Logo for the header and footer |
-| `public/images/menu/*.webp` | 19 files, 12–66 KB each, **≈ 610 KB total** | 1200×900. Each dish is cut out onto the same cream background |
+| `public/images/menu/*.webp` | 19 files, 20–80 KB each, **≈ 1052 KB total** | 1200×900 (4:3) stock photos, centre-cropped, each under 80 KB |
 
 **Menu image sizes**
 
 | Item | Size | Item | Size |
 |---|---|---|---|
-| strawberry-milkshake | 12 KB | pomegranate-juice | 28 KB |
-| mango-milkshake | 16 KB | pineapple-juice | 39 KB |
-| chocolate-shake | 18 KB | watermelon-juice | 43 KB |
-| cold-coffee | 20 KB | veg-grilled-sandwich | 43 KB |
-| berry-blast-smoothie | 22 KB | cheese-corn-sandwich | 45 KB |
-| mixed-fruit-juice | 23 KB | masala-chai | 46 KB |
-| banana-oats-smoothie | 23 KB | masala-maggi | 47 KB |
-| mosambi-juice | 27 KB | french-fries | 66 KB |
-| chikoo-shake | 27 KB | | |
-| orange-juice | 30 KB | | |
-| kesar-badam-shake | 31 KB | | |
+| chikoo-shake | 20 KB | kesar-badam-shake | 64 KB |
+| cold-coffee | 32 KB | french-fries | 66 KB |
+| mango-milkshake | 32 KB | chocolate-shake | 67 KB |
+| strawberry-milkshake | 38 KB | cheese-corn-sandwich | 69 KB |
+| berry-blast-smoothie | 40 KB | pineapple-juice | 70 KB |
+| mixed-fruit-juice | 40 KB | watermelon-juice | 71 KB |
+| orange-juice | 47 KB | pomegranate-juice | 77 KB |
+| banana-oats-smoothie | 49 KB | masala-maggi | 78 KB |
+| mosambi-juice | 50 KB | veg-grilled-sandwich | 80 KB |
+| masala-chai | 62 KB |  |  |
 
 **Where the menu photos come from**
-- **Own photos** (from the cafe's Google listing): strawberry milkshake, mango milkshake, cold coffee, and both sandwiches.
-- **Unsplash photos** for the other 14 items, under the Unsplash License (free for commercial use). They are credited on `/credits` and in `CREDITS.md`.
+- **All 19 are stock photos:** 14 from Unsplash, 5 from Pexels (mosambi, chikoo, kesar badam, cheese corn sandwich, peri peri fries). Both licences allow free commercial use. Every photo is credited on `/credits` and in `CREDITS.md`.
+- Every card shows its photo in the same frame (in `ProductImage.tsx`): 4:3, rounded corners, cream background, `object-fit: cover`, centred.
 - Images are served through `next/image`, which resizes them and loads them lazily.
 
 ### Source assets (not served)
@@ -339,7 +337,7 @@ Poppins and Mukta from Google Fonts, downloaded at build time and self-hosted by
 - **Menu prices and some items** in `src/data/menu.ts` are placeholders and are marked so in the file. The cafe's real printed menu (milk shakes ₹50–60, mastani, sandwiches, pav bhaji…) is different; the owner chose to keep the current items for now.
 - **Juice prices:** the owner will send the real list.
 - **Reviews** (`src/data/reviews.ts`): six **made-up sample reviews** with made-up names. Each shows a "Sample" badge. Replace them with real Google reviews.
-- **14 of 19 menu photos** are Unsplash stock photos. Chikoo Shake shows a chikoo fruit, not the shake; Mosambi Juice shows lime soda.
+- **All 19 menu photos** are stock photos, to be replaced with the owner's own. Chikoo Shake uses a plain beige shake (with coffee beans on top), because no free photo of a real chikoo shake exists; Cheese Corn Sandwich shows a paneer-corn sandwich.
 - **Opening hours** say "9:00 AM – 8:00 PM", but the Google listing says the cafe closes at 11 PM. This needs confirming.
 - **Empty in `site.ts`:** `googleReviewsUrl`, `socials.instagram`, `socials.facebook` and `contact.email`. Their buttons are hidden while empty.
 - **The still hero image** (`hero-milkshake.webp`) was captured from the code-built strawberries. Re-run `node scripts/capture-hero.mjs` after adding real models.
@@ -350,7 +348,6 @@ Poppins and Mukta from Google Fonts, downloaded at build time and self-hosted by
 - **Phase 7 not started:** SEO, LocalBusiness structured data, sharing image (Open Graph), Maps and WhatsApp polish, deployment. Production source maps and the "legacy JavaScript" warning were also deferred to Phase 7.
 - **Lighthouse re-audit not run** after the Phase 6 performance fixes. The numbers below are from before the fixes.
 - **Small image flaws:**
-  - The veg grilled sandwich cut-out has a straight cut on its right edge, because the source photo was cropped there.
   - Stock-photo glasses differ in shape from each other.
 - **No known functional bugs:** lint, type check and production build all pass.
 
