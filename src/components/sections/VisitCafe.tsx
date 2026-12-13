@@ -74,10 +74,18 @@ export default function VisitCafe() {
             </div>
           </div>
 
-          <Button href={site.mapsUrl} target="_blank" rel="noopener noreferrer" size="lg">
-            <PinIcon />
-            {t(ui.getDirections)}
-          </Button>
+          <div className="flex flex-wrap gap-3">
+            <Button href={site.mapsUrl} target="_blank" rel="noopener noreferrer" size="lg">
+              <PinIcon />
+              {t(ui.getDirections)}
+            </Button>
+            {/* appears once site.googleReviewsUrl is filled in */}
+            {site.googleReviewsUrl && (
+              <Button href={site.googleReviewsUrl} target="_blank" rel="noopener noreferrer" variant="outline" size="lg">
+                {t(sectionText.reviewsOnGoogleMaps)}
+              </Button>
+            )}
+          </div>
         </div>
       </div>
     </Section>

@@ -12,6 +12,7 @@ import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import Reviews from "@/components/sections/Reviews";
 import VisitCafe from "@/components/sections/VisitCafe";
 import Contact from "@/components/sections/Contact";
+import { site } from "@/config/site";
 
 export default function Home() {
   return (
@@ -22,7 +23,8 @@ export default function Home() {
       <Milkshakes />
       <CafeMenu />
       <WhyChooseUs />
-      <Reviews />
+      {/* hidden until real reviews are added (site.showReviews) */}
+      {site.showReviews && <Reviews />}
       <VisitCafe />
       <Contact />
     </>

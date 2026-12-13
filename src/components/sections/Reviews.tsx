@@ -1,6 +1,6 @@
 /* =====================================================================
    6. Customer Reviews — from src/data/reviews.ts.
-   Reviews marked placeholder: true show a "Sample" badge.
+   Shown on the homepage only when site.showReviews is true.
    The "See all reviews" button appears once site.googleReviewsUrl is set.
    ===================================================================== */
 
@@ -48,14 +48,7 @@ export default function Reviews() {
               <span className="absolute top-3 right-6 font-serif text-7xl leading-none text-saffron/20" aria-hidden="true">
                 &ldquo;
               </span>
-              <div className="flex items-center gap-3">
-                <Stars rating={r.rating} />
-                {r.placeholder && (
-                  <span className="rounded-full bg-light-grey px-2.5 py-0.5 text-xs font-semibold text-charcoal/70">
-                    {t(sectionText.sampleBadge)}
-                  </span>
-                )}
-              </div>
+              <Stars rating={r.rating} />
               <blockquote className="mt-4 flex-1 leading-relaxed text-charcoal/85">
                 <p>{t(r.text)}</p>
               </blockquote>

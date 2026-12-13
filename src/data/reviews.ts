@@ -3,10 +3,10 @@
    Replace these with REAL reviews (e.g. copied from Google, with the
    customer's permission or first name + initial only).
 
-   ⚠ THE NAMES AND TEXT BELOW ARE MADE-UP SAMPLES, not real customers.
-     Every entry with placeholder: true shows a "Sample" badge on the
-     site so it can never be mistaken for a real review. Before launch,
-     replace them with real reviews and delete the placeholder line.
+   ⚠ THE NAMES AND TEXT BELOW ARE MADE-UP SAMPLES, not real customers,
+     so the Reviews section is HIDDEN (site.showReviews = false in
+     src/config/site.ts). To go live: replace these with real reviews,
+     delete the placeholder lines, then set showReviews: true.
    ===================================================================== */
 
 import type { Localized } from "@/content/i18n";
@@ -18,6 +18,7 @@ export type Review = {
   text: Localized;
   /** e.g. "Google review", "Regular customer" */
   source?: string;
+  /** true = made-up sample, never to be shown as a real review */
   placeholder?: boolean;
 };
 

@@ -52,8 +52,8 @@ export const sections = {
 export const sectionText = {
   order: { en: "Order" },
   orderItemMessage: { en: "Hi Nath Juice & Cafe! I'd like to order: " },
-  sampleBadge: { en: "Sample" },
   seeAllReviews: { en: "See all reviews on Google" },
+  reviewsOnGoogleMaps: { en: "See our reviews on Google Maps" },
   findUs: { en: "Find Us" },
   mapPlaceholder: { en: "Google Map will appear here once the location link is added." },
   callUs: { en: "Call Us" },

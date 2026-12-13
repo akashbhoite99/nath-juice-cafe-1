@@ -40,10 +40,12 @@ export const site = {
     state: "Maharashtra",
   },
 
-  /** Opening hours shown in the footer and Visit section. Add more rows for
-      different days, e.g. { days: "Sunday", time: "Closed" } */
+  /** Opening hours. Shown in: the footer ("Opening Hours" column) and the
+      Visit Our Cafe section. (Not used in Contact, and there is no
+      structured data yet.) Add more rows for different days,
+      e.g. { days: "Sunday", time: "Closed" } */
   hours: [
-    { days: "Every day", time: "9:00 AM – 8:00 PM" },
+    { days: "Every day", time: "9:00 AM – 11:00 PM" },
   ],
 
   /** Photo of the cafe for "Visit Our Cafe", e.g. "/images/cafe.webp". Empty = placeholder. */
@@ -55,8 +57,13 @@ export const site = {
   /** The map shown in the Contact section (no API key needed).
       For an exact pin: Google Maps → Share → "Embed a map" → copy only the src="..." URL. */
   mapsEmbedUrl: `https://www.google.com/maps?q=${mapQuery}&output=embed`,
-  /** Link to your Google reviews page. Leave empty to hide the button. */
+  /** Link to your Google reviews page. When set, the Visit section shows
+      "See our reviews on Google Maps". Leave empty to hide the link. */
   googleReviewsUrl: "", // TODO
+
+  /** Show the Customer Reviews section (and its nav link). Kept off until
+      real reviews are added to src/data/reviews.ts. */
+  showReviews: false,
   socials: {
     instagram: "", // TODO: full URL, leave empty to hide
     facebook: "", // TODO
