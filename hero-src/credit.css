@@ -1,0 +1,40 @@
+/* "Developed & managed by EnterOdd" badge: the same styles as villageouting.com */
+@property --credit-angle{syntax:"<angle>";inherits:false;initial-value:-90deg}
+.credit{--mx:50%;--my:50%;--ember:230 35 4;--gold:196 154 92;isolation:isolate;border:1px solid rgb(var(--gold) / .35);background:radial-gradient(70% 140% at 88% 120%, rgb(var(--ember) / .22), transparent 70%), linear-gradient(180deg, #1a1614 0%, #0b0908 100%);border-radius:999px;align-items:center;gap:.55rem;height:2.125rem;padding:0 1rem 0 1.05rem;display:inline-flex;position:relative;overflow:hidden;box-shadow:inset 0 1px #ffffff12,0 10px 22px -14px #0009}
+.credit:hover{box-shadow:inset 0 1px 0 #ffffff1a, 0 14px 28px -14px rgb(var(--ember) / .45)}
+.credit__edge{z-index:3;border-radius:inherit;background:conic-gradient(from var(--credit-angle), transparent 0deg, transparent 250deg, #ffe2aaf2 320deg, rgb(var(--gold) / .6) 340deg, transparent 360deg);opacity:0;pointer-events:none;-webkit-mask-composite:xor;-webkit-mask-composite:xor,source-over;padding:1.5px;position:absolute;inset:0;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor,source-over;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.credit__spot{z-index:0;background:radial-gradient(6rem circle at var(--mx) var(--my), #ffecd21a, transparent 65%);opacity:0;transition:opacity .5s;position:absolute;inset:0}
+.credit:hover .credit__spot{opacity:1}
+.credit__label{z-index:1;color:#ffffff9e;letter-spacing:.04em;white-space:nowrap;font-size:.6875rem;position:relative}
+.credit__logo{z-index:1;aspect-ratio:693/141;width:4.6rem;display:block;position:relative;translate:0 -1px}
+.credit__glyph{height:100%;position:absolute;top:0;overflow:hidden}
+.credit__glyph--dot{overflow:visible}
+.credit__glyph img{top:0;left:var(--img-x);width:var(--img-w);-webkit-user-select:none;user-select:none;max-width:none;height:100%;position:absolute}
+.credit__sheen{opacity:0;pointer-events:none;-webkit-mask:var(--credit-logo) 50% / 100% 100% no-repeat;-webkit-mask:var(--credit-logo) 50% / 100% 100% no-repeat;-webkit-mask:var(--credit-logo) 50% / 100% 100% no-repeat;mask:var(--credit-logo) 50% / 100% 100% no-repeat;background:linear-gradient(105deg,#0000 38%,#ffe8c4 50%,#0000 62%) 150% 0/260% 100% no-repeat;position:absolute;inset:0}
+.credit__glow,.credit__ring,.credit__flare{pointer-events:none;position:absolute;top:87.2%;left:97.7%;translate:-50% -50%}
+.credit__glow{aspect-ratio:1;width:5%;box-shadow:0 0 7px 3px rgb(var(--ember) / .6);opacity:.45;border-radius:999px}
+.credit__ring{aspect-ratio:1;border:1px solid rgb(var(--ember) / .9);opacity:0;border-radius:999px;width:5%}
+.credit__flare{width:900%;height:1px;box-shadow:0 0 6px 1px rgb(var(--ember) / .7);opacity:0;background:linear-gradient(90deg,#0000,#ffb496d9 46%,#fff 50%,#ffb496d9 54%,#0000);scale:0 1}
+@media (prefers-reduced-motion:reduce){.credit__edge{opacity:.4}}
+@media (prefers-reduced-motion:no-preference){.credit{transition:opacity .8s,scale .9s cubic-bezier(.16,1,.3,1),filter .8s,translate .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.credit:hover{translate:0 -1px}
+.credit__label{transition:clip-path 1s cubic-bezier(.65,0,.35,1) .55s,opacity .6s .55s}
+.credit__glyph img{transition:translate .85s cubic-bezier(.16, 1, .3, 1) calc(.8s + var(--i) * 60ms), filter .7s ease calc(.8s + var(--i) * 60ms)}
+.credit.is-waiting{opacity:0;filter:blur(6px);scale:.96}
+.credit.is-waiting .credit__label{clip-path:inset(0 100% 0 0);opacity:0}
+.credit.is-waiting .credit__glyph img{filter:blur(3px);translate:0 110%}
+.credit.is-waiting .credit__glyph--dot img{opacity:0;filter:none;translate:0 -320%}
+.credit.is-waiting .credit__glow{opacity:0}
+.credit.is-shown .credit__glyph--dot img{transition:none;animation:.65s cubic-bezier(.5,0,.75,0) 1.45s both credit-drop}
+.credit.is-shown .credit__edge{animation:1.6s cubic-bezier(.45,0,.2,1) .3s both credit-trace}
+.credit.is-shown .credit__flare{animation:1.2s cubic-bezier(.16,1,.3,1) 1.95s both credit-flare}
+.credit.is-shown .credit__ring{animation:1s cubic-bezier(.16,1,.3,1) 1.95s both credit-ring}
+.credit.is-shown .credit__glow{animation:.9s ease-out 1.95s both credit-ignite}
+.credit.is-shown .credit__sheen:not(.credit__sheen--hover){animation:1.3s cubic-bezier(.4,0,.2,1) 2.25s both credit-sheen}
+.credit:hover .credit__sheen--hover{animation:1.1s cubic-bezier(.4,0,.2,1) both credit-sheen}}
+@keyframes credit-trace{0%{--credit-angle:-90deg;opacity:0}12%,85%{opacity:1}to{--credit-angle:270deg;opacity:0}}
+@keyframes credit-drop{0%{opacity:0;translate:0 -320%}20%{opacity:1}70%{translate:0}82%{animation-timing-function:cubic-bezier(.5,0,.75,0);translate:0 -35%}to{opacity:1;translate:0}}
+@keyframes credit-flare{0%{opacity:0;scale:0 1}25%{opacity:1;scale:1}to{opacity:0;scale:1.2 1}}
+@keyframes credit-ring{0%{opacity:0;scale:1}4%{opacity:.9;scale:1.2}to{opacity:0;scale:5}}
+@keyframes credit-ignite{0%{opacity:0;box-shadow:0 0 0 0 rgb(var(--ember) / 0)}30%{opacity:1;box-shadow:0 0 14px 6px rgb(var(--ember) / .8)}to{opacity:.45;box-shadow:0 0 7px 3px rgb(var(--ember) / .6)}}
+@keyframes credit-sheen{0%{opacity:1;background-position:150% 0}to{opacity:1;background-position:-50% 0}}

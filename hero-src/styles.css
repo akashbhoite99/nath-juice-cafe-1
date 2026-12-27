@@ -1,0 +1,219 @@
+@import "tailwindcss" source(none);
+@import "./credit.css";
+/* only class names used in these files end up in the stylesheet */
+@source "../theme/nath-juice-cafe/**/*.php";
+@source "../theme/nath-juice-cafe/assets/js/theme.js";
+@source "./src/main.ts";
+
+/* Fonts are hosted with the theme (no request to Google) */
+@font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("../fonts/poppins-400.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-display: swap; src: url("../fonts/poppins-500.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-display: swap; src: url("../fonts/poppins-600.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 700; font-display: swap; src: url("../fonts/poppins-700.woff2") format("woff2"); }
+@font-face { font-family: "Anton"; font-weight: 400; font-display: swap; src: url("../fonts/anton-400.woff2") format("woff2"); }
+@font-face { font-family: "Mukta"; font-weight: 400; font-display: swap; src: url("../fonts/mukta-400.woff2") format("woff2"); unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF; }
+@font-face { font-family: "Mukta"; font-weight: 600; font-display: swap; src: url("../fonts/mukta-600.woff2") format("woff2"); unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF; }
+@font-face { font-family: "Mukta"; font-weight: 700; font-display: swap; src: url("../fonts/mukta-700.woff2") format("woff2"); unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF; }
+
+
+/* =====================================================================
+   BRAND TOKENS — the ONE place to change colours, fonts and radii.
+   Every value in @theme becomes BOTH:
+     • a CSS variable   →  var(--color-saffron)
+     • a Tailwind class →  bg-saffron, text-maroon, border-cream …
+   ===================================================================== */
+@theme {
+  /* Primary */
+  --color-saffron: #f57c00; /* dominant brand orange */
+  --color-deep-orange: #d84315;
+  /* slightly darker Deep Orange for small text on cream (meets 4.5:1 contrast) */
+  --color-deep-orange-ink: #bf360c;
+  /* Secondary */
+  --color-sunshine: #ffc107;
+  --color-cream: #fff8e1;
+  /* Accent */
+  --color-fresh-green: #4caf50;
+  --color-maroon: #6d1b0e;
+  /* Neutral */
+  --color-charcoal: #333333;
+  --color-light-grey: #f5f5f5;
+  --color-white: #ffffff;
+
+  /* Semantic aliases — use these in components so a rebrand is one edit */
+  --color-brand: var(--color-saffron);
+  --color-ink: var(--color-charcoal); /* body text */
+  --color-heading: var(--color-maroon); /* headings */
+  --color-surface: var(--color-cream); /* page background */
+
+  /* Fonts (files in assets/fonts) */
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-marathi: "Mukta", "Poppins", sans-serif;
+
+  /* Shape & depth */
+  --radius-card: 1.5rem;
+  --shadow-soft: 0 10px 30px -12px rgb(109 27 14 / 0.18);
+  --shadow-lift: 0 18px 40px -14px rgb(216 67 21 / 0.35);
+
+  /* Header height, used for anchor scroll offset */
+  --spacing-header: 4.5rem;
+}
+
+/* Brand gradient as a utility: class="bg-brand-gradient" */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(110deg, #f57c00 0%, #ffc107 60%, #fff8e1 100%);
+}
+
+/* "calm:" variant — styles for the still (no-3D) version of the hero.
+   Applies when the visitor has "reduce motion" on (works from the very
+   first paint, before any JavaScript) OR when the device was found to
+   have no WebGL / be too slow (hero-src/src/main.ts sets data-tier="static"). */
+@custom-variant calm {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+  &:where([data-tier="static"], [data-tier="static"] *) {
+    @slot;
+  }
+}
+
+/* "short:" variant — wide but very short screens (phones held sideways) */
+@custom-variant short (@media (max-height: 540px) and (min-aspect-ratio: 6/5));
+
+/* Keyboard focus: a clear maroon ring on everything you can tab to */
+:focus-visible {
+  outline: 3px solid var(--color-maroon);
+  outline-offset: 3px;
+}
+
+/* Hero image capture mode (?capture):
+   everything except the 3D canvas becomes invisible and see-through. */
+html.capture,
+html.capture body {
+  background: transparent !important;
+}
+html.capture body * {
+  visibility: hidden !important;
+}
+html.capture [data-capture],
+html.capture [data-capture] * {
+  visibility: visible !important;
+}
+
+/* Marathi text: add lang="mr" to any element and it switches to Mukta */
+:lang(mr) {
+  font-family: var(--font-marathi);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* anchor links land below the fixed header */
+  scroll-padding-top: var(--spacing-header);
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   .reveal — content gently rises and fades in as it scrolls into view.
+   Pure CSS (no JavaScript). Browsers without scroll-driven animation
+   support, and anyone with "reduce motion" on, simply see it instantly.
+   Uses `opacity` + `translate` only, so there is no layout shift.
+   Put it on a wrapper, not on an element that has its own hover lift.
+   --------------------------------------------------------------------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+  /* same, but only from tablet width up */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
+    .reveal-sm {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* WordPress: keep the fixed header below the admin bar when logged in */
+.admin-bar .njc-header { top: 32px; }
+@media screen and (max-width: 782px) { .admin-bar .njc-header { top: 46px; } }
+
+/* Plain text written in the WordPress editor (pages and posts) */
+.njc-prose > * + * { margin-top: 1rem; }
+.njc-prose :is(h2, h3) { margin-top: 2rem; font-weight: 700; color: var(--color-heading); }
+.njc-prose h2 { font-size: 1.5rem; }
+.njc-prose h3 { font-size: 1.25rem; }
+.njc-prose a { color: var(--color-deep-orange-ink); text-decoration: underline; }
+.njc-prose ul { list-style: disc; padding-left: 1.5rem; }
+.njc-prose ol { list-style: decimal; padding-left: 1.5rem; }
+
+/* ---------------------------------------------------------------------
+   Hero backdrop: one colour (--hero, set in Appearance > Customize) with
+   light and shade mixed from it, and a giant word behind the 3D.
+   --------------------------------------------------------------------- */
+[data-njc-hero] { --hero: var(--strawberry); --hero-edge: #a3143f; }
+[data-njc-hero][data-flavour="mango"] { --hero: var(--mango); --hero-edge: #c2410c; }
+[data-njc-hero][data-flavour="mixed"] { --hero: var(--mixed); --hero-edge: #1f7a3a; }
+/* words and photos of the other fruits */
+[data-flavour="strawberry"] [data-only]:not([data-only~="strawberry"]),
+[data-flavour="mango"] [data-only]:not([data-only~="mango"]),
+[data-flavour="mixed"] [data-only]:not([data-only~="mixed"]) { display: none !important; }
+.njc-hero-bg {
+  background: radial-gradient(ellipse at 50% 40%, color-mix(in oklab, var(--hero), white 38%) 0%, var(--hero) 58%, color-mix(in oklab, var(--hero), var(--hero-edge) 28%) 100%);
+}
+.njc-glow {
+  text-shadow: 0 1px 22px color-mix(in oklab, var(--hero), white 55%);
+}
+.njc-word {
+  position: absolute;
+  inset: 12svh 0 auto;
+  height: 46svh;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+}
+.njc-word span {
+  font-family: "Anton", "Poppins", sans-serif;
+  font-size: min(calc(94vw / var(--ems)), 44svh);
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.95) 15%, rgb(255 255 255 / 0.22) 88%);
+  background-clip: text;
+}
+/* tall screens: stretch the letters upward so the word stays huge */
+@media (max-aspect-ratio: 9/10) {
+  .njc-word { inset: 17svh 0 auto; height: 34svh; }
+  .njc-word span { transform: scaleY(2); }
+}
+/* still version: the photo and headline sit on top, so the word steps back */
+[data-tier="static"] .njc-word { opacity: 0.35; }
+@media (prefers-reduced-motion: reduce) { .njc-word { opacity: 0.35; } }
+/* brand orange is hard to read on the hero colour */
+.home .njc-header.bg-transparent :is(a, span) { color: var(--color-maroon); }
+.home .njc-header.bg-transparent a[href*="wa.me"], .home .njc-header.bg-transparent a[href*="wa.me"] span { color: #fff; }

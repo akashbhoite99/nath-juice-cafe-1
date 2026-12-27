@@ -1,0 +1,211 @@
+[
+  {
+    "id": "mosambi-juice",
+    "name": "Mosambi Juice",
+    "name_mr": "मोसंबी ज्यूस",
+    "description": "Sweet lime, pressed fresh to order. Light, cooling and full of vitamin C.",
+    "price": 60,
+    "category": "juice",
+    "accent": "#C6D94A",
+    "best_seller": true,
+    "tag": ""
+  },
+  {
+    "id": "orange-juice",
+    "name": "Orange Juice",
+    "name_mr": "संत्र ज्यूस",
+    "description": "Juicy Nagpur oranges, squeezed fresh with no added water.",
+    "price": 70,
+    "category": "juice",
+    "accent": "#FB8C00",
+    "best_seller": false,
+    "tag": ""
+  },
+  {
+    "id": "watermelon-juice",
+    "name": "Watermelon Juice",
+    "name_mr": "कलिंगड ज्यूस",
+    "description": "Chilled watermelon with a pinch of black salt and mint.",
+    "price": 60,
+    "category": "juice",
+    "accent": "#E53950",
+    "best_seller": false,
+    "tag": "Summer"
+  },
+  {
+    "id": "pineapple-juice",
+    "name": "Pineapple Juice",
+    "name_mr": "अननस ज्यूस",
+    "description": "Tangy-sweet pineapple, blended fresh and served ice cold.",
+    "price": 70,
+    "category": "juice",
+    "accent": "#FFC107",
+    "best_seller": false,
+    "tag": ""
+  },
+  {
+    "id": "pomegranate-juice",
+    "name": "Pomegranate Juice",
+    "name_mr": "डाळिंब ज्यूस",
+    "description": "Ruby-red anar juice, pressed from fresh pomegranates.",
+    "price": 90,
+    "category": "juice",
+    "accent": "#B71C3C",
+    "best_seller": false,
+    "tag": ""
+  },
+  {
+    "id": "mixed-fruit-juice",
+    "name": "Mixed Fruit Juice",
+    "name_mr": "मिक्स फ्रूट ज्यूस",
+    "description": "Our house blend of seasonal fruits. Ask what's fresh today!",
+    "price": 80,
+    "category": "juice",
+    "accent": "#F57C00",
+    "best_seller": false,
+    "tag": ""
+  },
+  {
+    "id": "strawberry-milkshake",
+    "name": "Strawberry Milkshake",
+    "name_mr": "स्ट्रॉबेरी मिल्कशेक",
+    "description": "Our signature: fresh strawberries, chilled milk and a swirl of cream.",
+    "price": 110,
+    "category": "shake",
+    "accent": "#F06292",
+    "best_seller": true,
+    "tag": "Signature"
+  },
+  {
+    "id": "mango-milkshake",
+    "name": "Mango Milkshake",
+    "name_mr": "आंबा मिल्कशेक",
+    "description": "Thick, creamy and made with real Alphonso mango pulp.",
+    "price": 100,
+    "category": "shake",
+    "accent": "#FFB300",
+    "best_seller": true,
+    "tag": "Seasonal"
+  },
+  {
+    "id": "chikoo-shake",
+    "name": "Chikoo Shake",
+    "name_mr": "चिकू शेक",
+    "description": "Naturally sweet chikoo blended smooth with cold milk.",
+    "price": 90,
+    "category": "shake",
+    "accent": "#A1724E",
+    "best_seller": false,
+    "tag": ""
+  },
+  {
+    "id": "chocolate-shake",
+    "name": "Chocolate Shake",
+    "name_mr": "चॉकलेट शेक",
+    "description": "Rich chocolate, chilled milk and a drizzle of syrup on top.",
+    "price": 110,
+    "category": "shake",
+    "accent": "#6D4C41",
+    "best_seller": false,
+    "tag": ""
+  },
+  {
+    "id": "kesar-badam-shake",
+    "name": "Kesar Badam Shake",
+    "name_mr": "केसर बदाम शेक",
+    "description": "Saffron and almond milk, a royal classic served chilled.",
+    "price": 120,
+    "category": "shake",
+    "accent": "#F9A825",
+    "best_seller": false,
+    "tag": ""
+  },
+  {
+    "id": "berry-blast-smoothie",
+    "name": "Berry Blast Smoothie",
+    "name_mr": "बेरी ब्लास्ट स्मूदी",
+    "description": "Strawberry, banana and yoghurt blended thick and fruity.",
+    "price": 130,
+    "category": "smoothie",
+    "accent": "#D81B60",
+    "best_seller": false,
+    "tag": ""
+  },
+  {
+    "id": "banana-oats-smoothie",
+    "name": "Banana Oats Smoothie",
+    "name_mr": "केळी ओट्स स्मूदी",
+    "description": "Banana, oats, honey and milk. A filling breakfast in a glass.",
+    "price": 120,
+    "category": "smoothie",
+    "accent": "#FFD54F",
+    "best_seller": false,
+    "tag": ""
+  },
+  {
+    "id": "cold-coffee",
+    "name": "Cold Coffee",
+    "name_mr": "कोल्ड कॉफी",
+    "description": "Creamy, frothy and just sweet enough. A cafe favourite.",
+    "price": 90,
+    "category": "cafe",
+    "accent": "#8D6E63",
+    "best_seller": true,
+    "tag": ""
+  },
+  {
+    "id": "veg-grilled-sandwich",
+    "name": "Veg Grilled Sandwich",
+    "name_mr": "व्हेज ग्रील्ड सँडविच",
+    "description": "Fresh veggies, green chutney and cheese, grilled golden.",
+    "price": 100,
+    "category": "cafe",
+    "accent": "#7CB342",
+    "best_seller": false,
+    "tag": ""
+  },
+  {
+    "id": "cheese-corn-sandwich",
+    "name": "Cheese Corn Sandwich",
+    "name_mr": "चीज कॉर्न सँडविच",
+    "description": "Sweet corn and melted cheese in toasted bread.",
+    "price": 110,
+    "category": "cafe",
+    "accent": "#FBC02D",
+    "best_seller": false,
+    "tag": ""
+  },
+  {
+    "id": "masala-maggi",
+    "name": "Masala Maggi",
+    "name_mr": "मसाला मॅगी",
+    "description": "Everyone's comfort bowl, tossed with onion, tomato and spices.",
+    "price": 70,
+    "category": "cafe",
+    "accent": "#FF7043",
+    "best_seller": false,
+    "tag": ""
+  },
+  {
+    "id": "french-fries",
+    "name": "Peri Peri Fries",
+    "name_mr": "पेरी पेरी फ्राईज",
+    "description": "Crispy golden fries with a spicy peri peri sprinkle.",
+    "price": 90,
+    "category": "cafe",
+    "accent": "#FFA000",
+    "best_seller": false,
+    "tag": ""
+  },
+  {
+    "id": "masala-chai",
+    "name": "Masala Chai",
+    "name_mr": "मसाला चहा",
+    "description": "Strong, gingery and freshly brewed. Perfect any time.",
+    "price": 25,
+    "category": "cafe",
+    "accent": "#A1887F",
+    "best_seller": false,
+    "tag": ""
+  }
+]

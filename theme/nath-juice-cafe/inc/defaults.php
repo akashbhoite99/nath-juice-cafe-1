@@ -1,0 +1,138 @@
+<?php
+/**
+ * Default business details and texts.
+ * Change them in wp-admin (Appearance > Customize), not here: values saved
+ * there replace these ones.
+ *
+ * Each field: key => array( label, default value, type )
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+function njc_fields() {
+	static $fields = null;
+	if ( null !== $fields ) {
+		return $fields;
+	}
+
+	$place = rawurlencode( 'Nath Juice Centre, Narpatgiri Chowk, Anupama Heights, 398, New Mangalwar Peth Rd, Somwar Peth, Pune, Maharashtra 411001' );
+
+	$fields = array(
+		'business' => array(
+			'title'  => 'Business details',
+			'fields' => array(
+				'name'             => array( 'Name', 'Nath Juice & Cafe', 'text' ),
+				'tagline'          => array( 'Tagline', 'Made Fresh. Served with Love.', 'text' ),
+				'description'      => array( 'Short description (footer and Google)', 'Fresh juices, thick milkshakes and cafe favourites, made fresh and served with love.', 'textarea' ),
+				'phone'            => array( 'Phone, as shown', '+91 79726 36548', 'text' ),
+				'whatsapp'         => array( 'WhatsApp number, with country code', '917972636548', 'text' ),
+				'whatsapp_message' => array( 'WhatsApp message filled in for the customer', "Hi Nath Juice & Cafe! I'd like to place an order.", 'textarea' ),
+				'address1'         => array( 'Address line 1', 'Anupama Heights, 398, New Mangalwar Peth Rd', 'text' ),
+				'address2'         => array( 'Address line 2', 'Narpatgiri Chowk, Somwar Peth', 'text' ),
+				'city'             => array( 'City', 'Pune', 'text' ),
+				'pincode'          => array( 'PIN code', '411001', 'text' ),
+				'state'            => array( 'State', 'Maharashtra', 'text' ),
+				'hours'            => array( 'Opening hours, one per line: days | time', 'Every day | 9:00 AM – 11:00 PM', 'textarea' ),
+				'cafe_photo'       => array( 'Cafe photo', '', 'image' ),
+				'maps_url'         => array( 'Google Maps link (Get Directions)', 'https://www.google.com/maps/search/?api=1&query=' . $place, 'url' ),
+				'maps_embed_url'   => array( 'Google Maps embed address (the src="…" part only)', 'https://www.google.com/maps?q=' . $place . '&output=embed', 'url' ),
+				'reviews_url'      => array( 'Google reviews link (empty = hidden)', '', 'url' ),
+				'instagram'        => array( 'Instagram link (empty = hidden)', '', 'url' ),
+				'facebook'         => array( 'Facebook link (empty = hidden)', '', 'url' ),
+			),
+		),
+		'hero'     => array(
+			'title'  => 'Hero animation (top of the home page)',
+			'fields' => array(
+				'hero_mode'            => array(
+					'Fruit',
+					'auto',
+					'select',
+					array(
+						'auto'       => 'Take turns: strawberry, mango, mixed fruit',
+						'strawberry' => 'Always strawberry',
+						'mango'      => 'Always mango',
+						'mixed'      => 'Always mixed fruit',
+					),
+				),
+				'hero_days'            => array( 'Days before the fruit changes', '2', 'number' ),
+				'hero_word'            => array( 'Strawberry: giant background word (empty = none)', 'Strawberry', 'text' ),
+				'hero_color'           => array( 'Strawberry: background colour', '#F2789B', 'color' ),
+				'hero_word_mango'      => array( 'Mango: giant background word (empty = none)', 'Mango', 'text' ),
+				'hero_color_mango'     => array( 'Mango: background colour', '#FFCB47', 'color' ),
+				'hero_word_mixed'      => array( 'Mixed fruit: giant background word (empty = none)', 'Mixed Fruit', 'text' ),
+				'hero_color_mixed'     => array( 'Mixed fruit: background colour', '#A8D86C', 'color' ),
+				'hero_headline'        => array( 'Headline', 'Freshness in Every Sip.', 'text' ),
+				'hero_tagline'         => array( 'Line under the headline', 'Made Fresh. Served with Love.', 'text' ),
+				'hero_fall'            => array( 'Caption: fruit falling', 'Picked ripe. Washed fresh.', 'text' ),
+				'hero_splash'          => array( 'Caption: milk splash', 'Blended with chilled milk.', 'text' ),
+				'hero_splash_mixed'    => array( 'Caption: juice splash (mixed fruit)', 'Blended from seasonal fruit.', 'text' ),
+				'hero_fill'            => array( 'Caption: glass filling', 'Poured fresh, just for you.', 'text' ),
+				'hero_reveal'          => array( 'Final headline', 'Your Happiness, Served Fresh.', 'text' ),
+				'hero_cta'             => array( 'Button', 'Explore Our Menu', 'text' ),
+				'hero_loading'         => array( 'Loading message', 'Preparing your milkshake…', 'text' ),
+				'hero_loading_mixed'   => array( 'Loading message (mixed fruit)', 'Preparing your juice…', 'text' ),
+			),
+		),
+		'headings' => array(
+			'title'  => 'Section headings',
+			'fields' => array(
+				'best_eyebrow'    => array( 'Best sellers: small label', 'Customer Favourites', 'text' ),
+				'best_title'      => array( 'Best sellers: title', 'Our Best Sellers', 'text' ),
+				'best_intro'      => array( 'Best sellers: intro', 'The glasses our regulars come back for, again and again.', 'textarea' ),
+				'juices_eyebrow'  => array( 'Juices: small label', 'Pressed to Order', 'text' ),
+				'juices_title'    => array( 'Juices: title', 'Fresh Juices', 'text' ),
+				'juices_intro'    => array( 'Juices: intro', '100% fresh fruit, squeezed the moment you order. No added water.', 'textarea' ),
+				'shakes_eyebrow'  => array( 'Shakes: small label', 'Thick & Creamy', 'text' ),
+				'shakes_title'    => array( 'Shakes: title', 'Milkshakes & Smoothies', 'text' ),
+				'shakes_intro'    => array( 'Shakes: intro', 'Real fruit, chilled milk and a whole lot of love in every glass.', 'textarea' ),
+				'cafe_eyebrow'    => array( 'Cafe menu: small label', 'Bites & Brews', 'text' ),
+				'cafe_title'      => array( 'Cafe menu: title', 'Special Cafe Menu', 'text' ),
+				'cafe_intro'      => array( 'Cafe menu: intro', 'Hot snacks and cafe classics to go with your favourite drink.', 'textarea' ),
+				'why_eyebrow'     => array( 'Why us: small label', 'The Nath Difference', 'text' ),
+				'why_title'       => array( 'Why us: title', 'Why Choose Nath Juice & Cafe?', 'text' ),
+				'reviews_eyebrow' => array( 'Reviews: small label', 'Happy Customers', 'text' ),
+				'reviews_title'   => array( 'Reviews: title', 'What People Say', 'text' ),
+				'visit_eyebrow'   => array( 'Visit: small label', 'Come Say Hello', 'text' ),
+				'visit_title'     => array( 'Visit: title', 'Visit Our Cafe', 'text' ),
+				'visit_intro'     => array( 'Visit: intro', 'Pull up a chair, grab a glass and take a fresh break with us.', 'textarea' ),
+				'contact_eyebrow' => array( 'Contact: small label', 'Order & Enquiries', 'text' ),
+				'contact_title'   => array( 'Contact: title', 'Contact & Location', 'text' ),
+				'contact_intro'   => array( 'Contact: intro', "Call or WhatsApp us to order ahead. We'll have it ready when you arrive.", 'textarea' ),
+			),
+		),
+		'features' => array(
+			'title'  => 'Why choose us: the six points',
+			'fields' => array(),
+		),
+	);
+
+	$features = array(
+		array( 'Fresh Every Day', 'Fruit bought fresh and cut to order. No pre-made mixes, no shortcuts.' ),
+		array( 'Made in Front of You', 'Watch your juice or shake being made, right at the counter.' ),
+		array( 'Clean & Hygienic', 'Spotless counters, filtered water and fresh ice, every single time.' ),
+		array( 'Honest Prices', 'Generous glasses at prices that bring you back again and again.' ),
+		array( 'Served with Love', "A warm smile with every order. That's the Nath way." ),
+		array( 'Something for Everyone', 'Juices, shakes, smoothies and cafe bites for the whole family.' ),
+	);
+	foreach ( $features as $i => $f ) {
+		$n = $i + 1;
+		$fields['features']['fields'][ "feature{$n}_title" ] = array( "Point $n: title (empty = hidden)", $f[0], 'text' );
+		$fields['features']['fields'][ "feature{$n}_text" ]  = array( "Point $n: text", $f[1], 'textarea' );
+	}
+	return $fields;
+}
+
+/** A saved Customizer value, or its default. */
+function njc_opt( $key ) {
+	static $defaults = null;
+	if ( null === $defaults ) {
+		$defaults = array();
+		foreach ( njc_fields() as $section ) {
+			foreach ( $section['fields'] as $k => $f ) {
+				$defaults[ $k ] = $f[1];
+			}
+		}
+	}
+	return get_theme_mod( 'njc_' . $key, isset( $defaults[ $key ] ) ? $defaults[ $key ] : '' );
+}
