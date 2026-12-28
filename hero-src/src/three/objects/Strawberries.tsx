@@ -31,6 +31,7 @@ import { flavour, look } from "@/config/flavour";
 import { strawberryModels } from "@/config/models";
 import { berryPose, garnishGrow, garnishHeight, type BerryMotion, type BerryPose } from "../strawberry/berryMotion";
 import { orange, orangeSlice, pineapple, watermelon } from "../mixed/fruitGeometry";
+import { brownie, brownieFacing, chocolateCurl, chocolatePiece, petalTopping, rosePetal } from "../sweet/sweetGeometry";
 import { mangoVariant, mangoWedge } from "../mango/mangoGeometry";
 import { normalise, proceduralVariant, type BerryVariant } from "../strawberry/berryParts";
 import { revealPose, revealSpots, type Pose } from "../reveal/revealMotion";
@@ -219,12 +220,37 @@ function MixedFruit({ settings }: { settings: QualitySettings }) {
   return <InstancedBerries variants={variants} count={settings.strawberries} pieces={settings.pieces} garnish={5} flat={FLAT} />;
 }
 
+/** The last one listed goes on the whipped cream. */
+const sweets = {
+  chocolate: (physical: boolean): BerryVariant[] => [chocolatePiece(physical, 3, 2), [chocolateCurl(physical)], chocolatePiece(physical, 1, 2, "#8a4a26"), chocolatePiece(physical, 2, 2, "#56280f")],
+  brownie: (physical: boolean): BerryVariant[] => [brownieFacing(physical, 3), chocolatePiece(physical, 2, 1), brownie(physical, 11)],
+  rose: (physical: boolean): BerryVariant[] => [
+    [rosePetal(physical, "#d81e63", "#f27aa9", 0.55)],
+    [rosePetal(physical, "#ef5a96", "#ffc0d9", 0.35)],
+    [rosePetal(physical, "#c4124f", "#ea5b90", 0.75)],
+    [petalTopping(physical)],
+  ],
+};
+
+/** These rock instead of tumbling, so the printed or crackled side stays in view */
+const FACING = { chocolate: [0, 2, 3], brownie: [0, 1], rose: [] as number[] };
+
+function Sweets({ kind, settings }: { kind: keyof typeof sweets; settings: QualitySettings }) {
+  const variants = useMemo(() => {
+    const all = sweets[kind](settings.physicalMaterials);
+    all.forEach(normalise);
+    return all;
+  }, [kind, settings]);
+  return <InstancedBerries variants={variants} count={settings.strawberries} pieces={settings.pieces} garnish={variants.length - 1} flat={FACING[kind]} />;
+}
+
 /** Only downloaded when src/config/models.ts lists a model. */
 const ModelBerries = lazy(() => import("./ModelBerries"));
 
 export default function Strawberries({ settings }: { settings: QualitySettings }) {
   if (flavour === "mixed") return <MixedFruit settings={settings} />;
   if (flavour === "mango") return <Mangoes settings={settings} />;
+  if (flavour !== "strawberry") return <Sweets kind={flavour} settings={settings} />;
   if (strawberryModels.length === 0) return <ProceduralBerries settings={settings} />;
   // show the placeholder berries until the real models have downloaded
   return (

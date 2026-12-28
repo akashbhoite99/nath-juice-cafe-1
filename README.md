@@ -29,7 +29,7 @@ Using a cache or "optimise" plugin? If the 3D stops working, exclude `assets/js/
 | Items, prices, photos, best sellers | **Menu Items** |
 | Phone, WhatsApp, address, hours, map, cafe photo, social links | **Appearance > Customize > Nath Juice & Cafe > Business details** |
 | Hero text, section headings, "Why choose us" points | the other sections in the same place |
-| Hero fruit (take turns / always one), days between changes, giant words, colours | **Appearance > Customize > Nath Juice & Cafe > Hero animation**. Preview: add `?flavour=strawberry`, `?flavour=mango` or `?flavour=mixed` to the address |
+| Drink of the day in the hero (in turn / always one), days between changes, giant words, colours | **Appearance > Customize > Nath Juice & Cafe > Hero animation**. Preview: add `?flavour=` and `strawberry`, `mango`, `mixed`, `chocolate`, `rose` or `brownie` to the address |
 | Customer reviews | **Reviews** (the section appears once one is published) |
 
 Before launch, replace the **placeholder prices** and, when you can, the **stock photos**. A photo's credit disappears from the Credits page once you add your own.

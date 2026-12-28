@@ -1,7 +1,7 @@
 /* =====================================================================
-   FLAVOUR — strawberry, mango or mixed fruit. WordPress picks it from the
-   date (inc/flavour.php) and writes it on the hero element before this
-   file loads. Preview: add ?flavour=mango or ?flavour=mixed to the URL.
+   FLAVOUR — which drink the hero shows. WordPress picks it from the date
+   (inc/flavour.php) and writes it on the hero element before this file
+   loads. Preview: add ?flavour=mango (or any name below) to the URL.
    ===================================================================== */
 
 const milkshake = {
@@ -44,6 +44,33 @@ const looks = {
     shakeGlow: 0.3,
     splashGlow: 0.3,
     splash: ["#ffc27a", "#ff5a14", "#ff6a1a", "#ff9a4d"],
+  },
+  chocolate: {
+    ...milkshake,
+    mixed: "#94603F",
+    shake: "#8A4F2E",
+    shakeSheen: "#c08a66",
+    shakeGlow: 0.14,
+    splashGlow: 0.12,
+    splash: ["#b98560", "#5f3019", "#7a4426", "#8a5030"],
+  },
+  rose: {
+    ...milkshake,
+    mixed: "#F58DBB",
+    shake: "#FF78B4",
+    shakeSheen: "#ffd3e6",
+    shakeGlow: 0.22,
+    splashGlow: 0.3,
+    splash: ["#ffeaf4", "#ee4f95", "#f768a8", "#ffa3cb"],
+  },
+  brownie: {
+    ...milkshake,
+    mixed: "#B98A66",
+    shake: "#B27B52",
+    shakeSheen: "#e3c3a4",
+    shakeGlow: 0.18,
+    splashGlow: 0.18,
+    splash: ["#f0dcc4", "#7d4b2c", "#a87450", "#c79a74"],
   },
 };
 

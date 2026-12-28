@@ -175,13 +175,19 @@ body {
    Hero backdrop: one colour (--hero, set in Appearance > Customize) with
    light and shade mixed from it, and a giant word behind the 3D.
    --------------------------------------------------------------------- */
-[data-njc-hero] { --hero: var(--strawberry); --hero-edge: #a3143f; }
-[data-njc-hero][data-flavour="mango"] { --hero: var(--mango); --hero-edge: #c2410c; }
-[data-njc-hero][data-flavour="mixed"] { --hero: var(--mixed); --hero-edge: #1f7a3a; }
-/* words and photos of the other fruits */
+[data-njc-hero][data-flavour="strawberry"] { --hero: var(--strawberry, #F2789B); --hero-edge: #a3143f; }
+[data-njc-hero][data-flavour="mango"] { --hero: var(--mango, #FFCB47); --hero-edge: #c2410c; }
+[data-njc-hero][data-flavour="mixed"] { --hero: var(--mixed, #A8D86C); --hero-edge: #1f7a3a; }
+[data-njc-hero][data-flavour="chocolate"] { --hero: var(--chocolate, #DDA876); --hero-edge: #5a2a12; }
+[data-njc-hero][data-flavour="rose"] { --hero: var(--rose, #E9A6D0); --hero-edge: #8e1c5c; }
+[data-njc-hero][data-flavour="brownie"] { --hero: var(--brownie, #8FD1C5); --hero-edge: #1d6b66; }
+/* words, captions and photos of the other drinks */
 [data-flavour="strawberry"] [data-only]:not([data-only~="strawberry"]),
 [data-flavour="mango"] [data-only]:not([data-only~="mango"]),
-[data-flavour="mixed"] [data-only]:not([data-only~="mixed"]) { display: none !important; }
+[data-flavour="mixed"] [data-only]:not([data-only~="mixed"]),
+[data-flavour="chocolate"] [data-only]:not([data-only~="chocolate"]),
+[data-flavour="rose"] [data-only]:not([data-only~="rose"]),
+[data-flavour="brownie"] [data-only]:not([data-only~="brownie"]) { display: none !important; }
 .njc-hero-bg {
   background: radial-gradient(ellipse at 50% 40%, color-mix(in oklab, var(--hero), white 38%) 0%, var(--hero) 58%, color-mix(in oklab, var(--hero), var(--hero-edge) 28%) 100%);
 }

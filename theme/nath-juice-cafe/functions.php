@@ -5,7 +5,7 @@
  * inc/defaults.php    default business details and texts
  * inc/customizer.php  Appearance > Customize fields for them
  * inc/content.php     Menu Items and Reviews in wp-admin
- * inc/flavour.php     strawberry, mango and mixed fruit, taking turns
+ * inc/flavour.php     the drink of the day in the hero
  * inc/setup.php       fills in the starting menu when the theme is activated
  * inc/template.php    small helpers used by the templates
  */

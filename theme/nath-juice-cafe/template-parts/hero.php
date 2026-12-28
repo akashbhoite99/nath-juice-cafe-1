@@ -1,6 +1,6 @@
 <?php
 /**
- * The scroll-controlled strawberry, mango or mixed fruit story (which one: inc/flavour.php). This prints the text, so Google and
+ * The scroll-controlled story of the drink of the day (which one: inc/flavour.php). This prints the text, so Google and
  * screen readers can read it; assets/js/hero/main.js adds the 3D and the scrolling.
  * "calm:" styles are the still version (reduce motion is on, or no 3D).
  * --len-m / --len-d: how many screens long the story is on phones / desktops.
@@ -10,25 +10,33 @@ defined( 'ABSPATH' ) || exit;
 
 $njc_panel = 'absolute inset-0 flex px-6';
 $njc_glow  = 'njc-glow'; // keeps text readable over the berries
-$njc_words = array(
-	'strawberry' => trim( njc_opt( 'hero_word' ) ),
-	'mango'      => trim( njc_opt( 'hero_word_mango' ) ),
-	'mixed'      => trim( njc_opt( 'hero_word_mixed' ) ),
+$njc_style = '';
+foreach ( NJC_FLAVOURS as $njc_drink ) {
+	$njc_color = sanitize_hex_color( njc_flavour_opt( 'hero_color', $njc_drink ) );
+	if ( $njc_color ) {
+		$njc_style .= "--$njc_drink:$njc_color;";
+	}
+}
+$njc_alt = array(
+	'strawberry' => array( 'hero-milkshake.webp', 793, 'A tall glass of strawberry milkshake topped with whipped cream, a fresh strawberry and a striped straw' ),
+	'mango'      => array( 'hero-mango.webp', 713, 'A tall glass of mango milkshake topped with whipped cream, a slice of mango and a striped straw' ),
+	'mixed'      => array( 'hero-mixed.webp', 714, 'A tall glass of mixed fruit juice with a slice of orange on the rim and a striped straw' ),
+	'chocolate'  => array( 'hero-chocolate.webp', 713, 'A tall glass of chocolate shake topped with whipped cream, a piece of chocolate and a striped straw' ),
+	'rose'       => array( 'hero-rose.webp', 713, 'A tall glass of pink rose milkshake topped with whipped cream, rose petals and a striped straw' ),
+	'brownie'    => array( 'hero-brownie.webp', 713, 'A tall glass of chocolate brownie shake topped with whipped cream, a square of brownie and a striped straw' ),
 );
-$njc_pink  = sanitize_hex_color( njc_opt( 'hero_color' ) );
-$njc_gold  = sanitize_hex_color( njc_opt( 'hero_color_mango' ) );
-$njc_green = sanitize_hex_color( njc_opt( 'hero_color_mixed' ) );
 $njc_cta   = array(
 	'size'       => 'lg',
 	'icon_after' => 'arrow',
 );
 ?>
-<div id="top" data-njc-hero data-flavour="<?php echo esc_attr( njc_flavour() ); ?>" style="--strawberry:<?php echo esc_attr( $njc_pink ? $njc_pink : '#F2789B' ); ?>;--mango:<?php echo esc_attr( $njc_gold ? $njc_gold : '#FFCB47' ); ?>;--mixed:<?php echo esc_attr( $njc_green ? $njc_green : '#A8D86C' ); ?>">
+<div id="top" data-njc-hero data-flavour="<?php echo esc_attr( njc_flavour() ); ?>" style="<?php echo esc_attr( $njc_style ); ?>">
 	<?php njc_flavour_script(); ?>
 	<div data-hero="backdrop" class="fixed inset-0 z-0 njc-hero-bg" aria-hidden="true">
 		<div data-hero="word" class="njc-word">
-			<?php foreach ( $njc_words as $njc_fruit => $njc_word ) : // --ems sizes the word so that any length fills the width. ?>
-				<span data-only="<?php echo esc_attr( $njc_fruit ); ?>" style="--ems:<?php echo esc_attr( njc_word_width( $njc_word ) ); ?>"><?php echo esc_html( $njc_word ); ?></span>
+			<?php foreach ( NJC_FLAVOURS as $njc_drink ) : // --ems sizes the word so that any length fills the width. ?>
+				<?php $njc_word = njc_flavour_opt( 'hero_word', $njc_drink ); ?>
+				<span data-only="<?php echo esc_attr( $njc_drink ); ?>" style="--ems:<?php echo esc_attr( njc_word_width( $njc_word ) ); ?>"><?php echo esc_html( $njc_word ); ?></span>
 			<?php endforeach; ?>
 		</div>
 		<div data-hero="stage" data-capture class="absolute inset-0 opacity-0 transition-opacity duration-500"></div>
@@ -49,9 +57,9 @@ $njc_cta   = array(
 				</div>
 
 				<?php // Lazy + hidden: only downloaded when the still version is shown. ?>
-				<img data-only="strawberry" src="<?php echo esc_url( njc_img( 'hero-milkshake.webp' ) ); ?>" alt="A tall glass of strawberry milkshake topped with whipped cream, a fresh strawberry and a striped straw" width="793" height="1000" loading="lazy" class="hidden h-[34svh] w-auto object-contain calm:block max-lg:calm:order-first lg:calm:h-[68svh]">
-				<img data-only="mango" src="<?php echo esc_url( njc_img( 'hero-mango.webp' ) ); ?>" alt="A tall glass of mango milkshake topped with whipped cream, a slice of mango and a striped straw" width="713" height="1000" loading="lazy" class="hidden h-[34svh] w-auto object-contain calm:block max-lg:calm:order-first lg:calm:h-[68svh]">
-				<img data-only="mixed" src="<?php echo esc_url( njc_img( 'hero-mixed.webp' ) ); ?>" alt="A tall glass of mixed fruit juice with a slice of orange on the rim and a striped straw" width="714" height="1000" loading="lazy" class="hidden h-[34svh] w-auto object-contain calm:block max-lg:calm:order-first lg:calm:h-[68svh]">
+				<?php foreach ( $njc_alt as $njc_drink => list( $njc_photo, $njc_width, $njc_text ) ) : ?>
+					<img data-only="<?php echo esc_attr( $njc_drink ); ?>" src="<?php echo esc_url( njc_img( $njc_photo ) ); ?>" alt="<?php echo esc_attr( $njc_text ); ?>" width="<?php echo (int) $njc_width; ?>" height="1000" loading="lazy" class="hidden h-[34svh] w-auto object-contain calm:block max-lg:calm:order-first lg:calm:h-[68svh]">
+				<?php endforeach; ?>
 
 				<div class="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-maroon calm:hidden short:hidden">
 					<span class="text-sm font-medium">Scroll to explore</span>
@@ -62,7 +70,7 @@ $njc_cta   = array(
 
 			<?php foreach ( array( 'fall', 'splash', 'fill' ) as $njc_scene ) : ?>
 				<div data-scene="<?php echo esc_attr( $njc_scene ); ?>" class="<?php echo esc_attr( $njc_panel ); ?> invisible items-end pb-24 opacity-0 sm:px-16 sm:pb-28 <?php echo 'splash' === $njc_scene ? 'justify-end text-right' : 'justify-start'; ?>">
-					<p class="max-w-md text-4xl leading-tight font-bold text-heading sm:text-5xl <?php echo esc_attr( $njc_glow ); ?>"><?php if ( 'splash' === $njc_scene ) : ?><span data-only="strawberry mango"><?php echo esc_html( njc_opt( 'hero_splash' ) ); ?></span><span data-only="mixed"><?php echo esc_html( njc_opt( 'hero_splash_mixed' ) ); ?></span><?php else : ?><?php echo esc_html( njc_opt( 'hero_' . $njc_scene ) ); ?><?php endif; ?></p>
+					<p class="max-w-md text-4xl leading-tight font-bold text-heading sm:text-5xl <?php echo esc_attr( $njc_glow ); ?>"><?php njc_the_flavour_text( 'hero_' . $njc_scene ); ?></p>
 				</div>
 			<?php endforeach; ?>
 
@@ -79,6 +87,6 @@ $njc_cta   = array(
 		<div class="h-1.5 w-44 overflow-hidden rounded-full bg-saffron/20" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="<?php echo esc_attr( njc_opt( 'hero_loading' ) ); ?>">
 			<div data-hero="bar" class="h-full rounded-full bg-saffron transition-[width] duration-300 ease-out" style="width:0"></div>
 		</div>
-		<p class="text-sm font-medium whitespace-nowrap text-maroon"><span data-only="strawberry mango"><?php echo esc_html( njc_opt( 'hero_loading' ) ); ?></span><span data-only="mixed"><?php echo esc_html( njc_opt( 'hero_loading_mixed' ) ); ?></span></p>
+		<p class="text-sm font-medium whitespace-nowrap text-maroon"><?php njc_the_flavour_text( 'hero_loading' ); ?></p>
 	</div>
 </div>
