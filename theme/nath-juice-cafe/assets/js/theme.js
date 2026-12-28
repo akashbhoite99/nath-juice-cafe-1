@@ -1,15 +1,32 @@
-/* Header: frosted bar after a little scrolling, and the phone menu. */
+/* Header: frosted bar below the hero, the highlighted menu link, and the phone menu. */
 (function () {
   const header = document.querySelector("[data-njc-header]");
   const toggle = document.querySelector("[data-njc-toggle]");
   const nav = document.getElementById("mobile-nav");
   if (!header || !toggle || !nav) return;
 
+  const hero = document.querySelector('[data-hero="track"]');
+
+  /* the link whose section is on screen gets aria-current (styled in header.php) */
+  const spots = [];
+  for (const link of document.querySelectorAll("[data-njc-nav] > ul > li > a")) {
+    const section = hero && document.getElementById(link.hash.slice(1));
+    if (section) spots.push({ link, section });
+  }
+  const mark = () => {
+    const line = window.innerHeight * 0.4;
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+    let current = spots[0]?.section;
+    for (const { section } of spots) if (atEnd || section.getBoundingClientRect().top <= line) current = section;
+    for (const { link, section } of spots) section === current ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current");
+  };
+
   let open = false;
   const update = () => {
-    const solid = open || window.scrollY > 24;
+    const solid = hero ? hero.getBoundingClientRect().bottom < 90 : window.scrollY > 24;
     for (const c of ["bg-cream/90", "shadow-soft", "backdrop-blur-md"]) header.classList.toggle(c, solid);
     header.classList.toggle("bg-transparent", !solid);
+    mark();
   };
   const setOpen = (value) => {
     open = value;
@@ -22,6 +39,8 @@
   toggle.addEventListener("click", () => setOpen(!open));
   nav.addEventListener("click", (e) => e.target.closest("a") && setOpen(false));
   window.addEventListener("keydown", (e) => e.key === "Escape" && open && setOpen(false));
+  // the drop-down closes after a choice
+  header.addEventListener("click", (e) => e.target.closest("a")?.blur());
   window.addEventListener("scroll", update, { passive: true });
   update();
 })();

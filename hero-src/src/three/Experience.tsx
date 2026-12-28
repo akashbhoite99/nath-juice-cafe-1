@@ -1,16 +1,15 @@
 
 /* =====================================================================
-   Experience — the ONE fixed WebGL canvas behind the hero.
+   Experience — everything drawn in the hero's WebGL canvas (made in mount.tsx).
    Loaded lazily by main.ts, so the page text (printed by WordPress)
    appears first and the 3D code downloads afterwards.
    ===================================================================== */
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { Canvas } from "@react-three/fiber";
+import { useThree } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei/core/PerformanceMonitor";
 import CameraRig from "./CameraRig";
-import { CAMERA_Z } from "@/config/scene";
 import Lighting from "./Lighting";
 import Strawberries from "./objects/Strawberries";
 import FallDroplets from "./objects/FallDroplets";
@@ -25,62 +24,46 @@ import Prewarm from "./Prewarm";
 
 type Props = {
   tier: "high" | "lite";
-  /** false = stop rendering (hero scrolled out of view) */
-  active: boolean;
   /** called after the first frame is drawn, to fade the canvas in */
   onReady: () => void;
-  /** the graphics context was lost (GPU reset, too many tabs…) */
-  onLost: () => void;
   /** still too slow after lowering sharpness */
   onTooSlow: () => void;
 };
 
-// 3D code has arrived → loading screen at 50%; model downloads fill the rest
+// 3D code has arrived → loading bar at 50%; model downloads fill the rest
 setLoadProgress(0.5);
 THREE.DefaultLoadingManager.onProgress = (_url, loaded, total) => setLoadProgress(0.5 + 0.45 * (loaded / total));
 
-export default function Experience({ tier, active, onReady, onLost, onTooSlow }: Props) {
+export default function Experience({ tier, onReady, onTooSlow }: Props) {
   const settings = quality[tier];
-  // start at the tier's sharpness; drop to 1 if the device struggles
-  const [dpr, setDpr] = useState(Math.min(settings.maxDpr, typeof window !== "undefined" ? window.devicePixelRatio : 1));
+  const get = useThree((s) => s.get);
+  const [laterScenes, setLaterScenes] = useState(false);
+
+  useEffect(() => {
+    // two frames: the first one draws the fruit, the second is after it is on screen
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        setLoadProgress(1);
+        onReady();
+        whenIdle(() => setLaterScenes(true));
+      }),
+    );
+  }, [onReady]);
 
   // A "decline" = the frame rate stayed low for a few seconds (measured by
   // PerformanceMonitor). Hidden/background tabs don't count.
   const declines = useRef(0);
-  const [laterScenes, setLaterScenes] = useState(false);
   const onDecline = () => {
     if (document.visibilityState !== "visible") return;
     // lower the sharpness in small steps, so the change is hard to notice
-    if (dpr > 1) return setDpr(dpr > 1.5 ? 1.5 : dpr > 1.25 ? 1.25 : 1);
+    const { viewport, setDpr } = get();
+    if (viewport.dpr > 1) return setDpr(viewport.dpr > 1.5 ? 1.5 : viewport.dpr > 1.25 ? 1.25 : 1);
     declines.current += 1;
-    if (declines.current >= 2) {
-      onTooSlow();
-    }
+    if (declines.current >= 2) onTooSlow();
   };
 
   return (
-    <Canvas
-      dpr={dpr}
-      frameloop={active ? "always" : "never"}
-      camera={{ fov: 35, position: [0, 0, CAMERA_Z], near: 0.1, far: 60 }}
-      gl={{ antialias: settings.antialias, alpha: true, powerPreference: "high-performance" }}
-      onCreated={({ gl }) => {
-        // "Neutral" tone mapping (Khronos PBR Neutral) is designed for product
-        // shots: it keeps food colours true instead of shifting reds to orange
-        gl.toneMapping = THREE.NeutralToneMapping;
-        gl.toneMappingExposure = 1.05;
-        gl.domElement.addEventListener("webglcontextlost", (e) => {
-          e.preventDefault();
-          onLost();
-        });
-        requestAnimationFrame(() => {
-          setLoadProgress(1);
-          onReady();
-          whenIdle(() => setLaterScenes(true));
-        });
-      }}
-      aria-hidden="true"
-    >
+    <>
       {/* first answer to a struggling device: render fewer pixels;
           if it keeps struggling after that, fall back to the still version */}
       <PerformanceMonitor onDecline={onDecline} />
@@ -100,6 +83,6 @@ export default function Experience({ tier, active, onReady, onLost, onTooSlow }:
           <Prewarm />
         </>
       )}
-    </Canvas>
+    </>
   );
 }

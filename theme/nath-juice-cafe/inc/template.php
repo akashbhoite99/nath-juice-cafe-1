@@ -121,6 +121,19 @@ function njc_nav_links() {
 	return $out;
 }
 
+/** The menu sections listed under "Menu" in the header; empty ones are left out. */
+function njc_menu_links() {
+	$out = array( home_url( '/#best-sellers' ) => njc_opt( 'best_title' ) );
+	foreach ( array( 'juices' => array( 'juice' ), 'shakes' => array( 'shake', 'smoothie' ), 'cafe' => array( 'cafe' ) ) as $id => $categories ) {
+		foreach ( $categories as $category ) {
+			if ( njc_menu_by( 'category', $category ) ) {
+				$out[ home_url( '/#' . $id ) ] = njc_opt( $id . '_title' );
+			}
+		}
+	}
+	return $out;
+}
+
 /* ---------- building blocks ---------- */
 
 /** Styled link. $args: variant, size, class, icon, icon_after, icon_class, label_class, aria. Opens other sites in a new tab. */
@@ -138,6 +151,7 @@ function njc_the_button( $href, $label, $args = array() ) {
 	$variants = array(
 		'primary'  => 'bg-saffron text-charcoal hover:bg-sunshine',
 		'outline'  => 'border-2 border-maroon text-maroon hover:bg-maroon hover:text-cream',
+		'light'    => 'bg-white text-maroon hover:bg-cream',
 		'whatsapp' => 'bg-[#2E7D32] text-white hover:bg-fresh-green',
 	);
 	$sizes    = array(

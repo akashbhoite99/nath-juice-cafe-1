@@ -91,14 +91,14 @@ function start(root: HTMLElement) {
   };
   window.addEventListener("pointermove", onMove, { passive: true });
 
-  /* ---------- loading screen: only if it takes longer than a blink ---------- */
+  /* ---------- loading note: only when the 3D takes unusually long ---------- */
   const showLoader = (on: boolean) => {
     loader.classList.toggle("opacity-0", !on);
     loader.classList.toggle("invisible", !on);
   };
   const atTop = window.scrollY <= window.innerHeight * 0.5;
-  const showTimer = atTop && !capture ? window.setTimeout(() => showLoader(true), 250) : 0;
-  const giveUpTimer = window.setTimeout(() => showLoader(false), 7000);
+  const showTimer = atTop && !capture ? window.setTimeout(() => showLoader(true), 1500) : 0;
+  const giveUpTimer = window.setTimeout(() => showLoader(false), 12000);
   const endLoading = () => {
     clearTimeout(showTimer);
     clearTimeout(giveUpTimer);

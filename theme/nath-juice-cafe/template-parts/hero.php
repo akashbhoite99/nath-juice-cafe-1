@@ -31,7 +31,7 @@ $njc_cta   = array(
 				<span data-only="<?php echo esc_attr( $njc_fruit ); ?>" style="--ems:<?php echo esc_attr( njc_word_width( $njc_word ) ); ?>"><?php echo esc_html( $njc_word ); ?></span>
 			<?php endforeach; ?>
 		</div>
-		<div data-hero="stage" data-capture class="absolute inset-0 opacity-0 transition-opacity duration-1000"></div>
+		<div data-hero="stage" data-capture class="absolute inset-0 opacity-0 transition-opacity duration-500"></div>
 	</div>
 
 	<section data-hero="track" aria-label="<?php echo esc_attr( njc_opt( 'name' ) ); ?> introduction" style="--len-m:4;--len-d:5" class="relative z-10 h-[calc(var(--len-m)*100svh)] md:h-[calc(var(--len-d)*100svh)] calm:h-svh md:calm:h-svh">
@@ -39,7 +39,7 @@ $njc_cta   = array(
 
 			<div data-scene="intro" class="<?php echo esc_attr( $njc_panel ); ?> flex-col items-center justify-center pt-[34svh] portrait:pt-[15svh] portrait:calm:pt-header text-center calm:pt-header calm:gap-4 calm:pb-6 lg:calm:flex-row lg:calm:justify-center lg:calm:gap-12 lg:calm:text-left">
 				<div class="flex flex-col items-center lg:calm:max-w-2xl lg:calm:items-start">
-					<img src="<?php echo esc_url( njc_img( 'logo-512.webp' ) ); ?>" alt="" width="112" height="112" class="mb-6 hidden size-20 drop-shadow-lg lg:calm:block">
+					<img src="<?php echo esc_url( njc_img( 'logo.webp' ) ); ?>" alt="" width="112" height="112" loading="lazy" class="mb-6 hidden size-20 drop-shadow-lg lg:calm:block">
 					<p class="sr-only"><?php echo esc_html( njc_opt( 'name' ) ); ?></p>
 					<h1 class="max-w-4xl text-4xl leading-[1.05] font-bold text-heading sm:text-5xl lg:text-6xl lg:calm:text-7xl short:text-3xl <?php echo esc_attr( $njc_glow ); ?>"><?php echo esc_html( njc_opt( 'hero_headline' ) ); ?></h1>
 					<p class="mt-5 text-lg font-medium text-heading min-[360px]:text-xl sm:text-2xl max-sm:calm:mt-3 short:mt-2 short:text-lg <?php echo esc_attr( $njc_glow ); ?>"><?php echo esc_html( njc_opt( 'hero_tagline' ) ); ?></p>
@@ -74,12 +74,11 @@ $njc_cta   = array(
 		</div>
 	</section>
 
-	<div data-hero="loader" role="status" aria-live="polite" class="pointer-events-none fixed inset-0 z-[60] flex flex-col items-center justify-center gap-5 njc-hero-bg transition-opacity duration-500 invisible opacity-0">
-		<img src="<?php echo esc_url( njc_img( 'logo-512.webp' ) ); ?>" alt="" width="112" height="112" class="size-28 drop-shadow-lg motion-safe:animate-pulse">
-		<p class="text-xl font-bold text-heading"><?php echo esc_html( njc_opt( 'name' ) ); ?></p>
-		<div class="h-1.5 w-52 overflow-hidden rounded-full bg-saffron/20" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="<?php echo esc_attr( njc_opt( 'hero_loading' ) ); ?>">
+	<?php // A small note, only on slow connections; the page itself is never covered. ?>
+	<div data-hero="loader" role="status" aria-live="polite" class="njc-glass pointer-events-none fixed bottom-32 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-2 rounded-3xl px-6 py-3 transition-opacity duration-500 invisible opacity-0">
+		<div class="h-1.5 w-44 overflow-hidden rounded-full bg-saffron/20" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="<?php echo esc_attr( njc_opt( 'hero_loading' ) ); ?>">
 			<div data-hero="bar" class="h-full rounded-full bg-saffron transition-[width] duration-300 ease-out" style="width:0"></div>
 		</div>
-		<p class="text-sm font-medium text-maroon"><span data-only="strawberry mango"><?php echo esc_html( njc_opt( 'hero_loading' ) ); ?></span><span data-only="mixed"><?php echo esc_html( njc_opt( 'hero_loading_mixed' ) ); ?></span></p>
+		<p class="text-sm font-medium whitespace-nowrap text-maroon"><span data-only="strawberry mango"><?php echo esc_html( njc_opt( 'hero_loading' ) ); ?></span><span data-only="mixed"><?php echo esc_html( njc_opt( 'hero_loading_mixed' ) ); ?></span></p>
 	</div>
 </div>

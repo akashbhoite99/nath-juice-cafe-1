@@ -70,6 +70,14 @@ add_action(
 	function () {
 		$uri = get_template_directory_uri();
 		echo '<meta name="theme-color" content="#F57C00">' . "\n";
+		if ( is_front_page() ) {
+			// Fetch the animation's files side by side instead of one after another.
+			$dir = get_template_directory() . '/assets/js/hero/';
+			foreach ( array_merge( (array) glob( $dir . 'mount-*.js' ), (array) glob( $dir . 'chunk-*.js' ) ) as $file ) {
+				printf( '<link rel="modulepreload" href="%s" media="(prefers-reduced-motion: no-preference)">' . "\n", esc_url( $uri . '/assets/js/hero/' . basename( $file ) ) );
+			}
+			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $uri . '/assets/fonts/anton-400.woff2' ) );
+		}
 		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $uri . '/assets/fonts/poppins-700.woff2' ) );
 		if ( ! has_site_icon() ) {
 			printf( '<link rel="icon" href="%s" type="image/png">' . "\n", esc_url( $uri . '/assets/images/icon.png' ) );
@@ -82,6 +90,10 @@ add_action(
 	},
 	1
 );
+
+// Every current browser shows emoji by itself; WordPress's extra script for them only costs time.
+remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+remove_action( 'wp_print_styles', 'print_emoji_styles' );
 
 /** Home page title: "Nath Juice & Cafe | Made Fresh. Served with Love." */
 add_filter(

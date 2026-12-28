@@ -1,0 +1,7 @@
+# Speed on Apache and LiteSpeed hosting: smaller transfers, and files kept by the browser.
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/css text/javascript application/javascript application/x-javascript application/json image/svg+xml
+</IfModule>
+<IfModule mod_headers.c>
+Header set Cache-Control "public, max-age=2592000"
+</IfModule>
