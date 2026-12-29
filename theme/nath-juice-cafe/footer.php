@@ -77,7 +77,7 @@ $njc_credits = get_page_by_path( 'credits' );
 </footer>
 
 <?php // Floating WhatsApp button: phones and tablets only, clear of the iPhone home bar. ?>
-<a href="<?php echo esc_url( njc_whatsapp_link() ); ?>" target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp" class="fixed right-4 z-40 inline-flex size-14 items-center justify-center rounded-full bg-[#2E7D32] text-white shadow-lift transition hover:scale-105 hover:bg-fresh-green motion-reduce:transition-none lg:hidden" style="bottom:max(1rem,env(safe-area-inset-bottom))"><?php echo njc_icon( 'whatsapp', 'size-7' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+<a href="<?php echo esc_url( njc_whatsapp_link() ); ?>" target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp" data-njc-float class="fixed right-4 z-40 inline-flex size-14 items-center justify-center rounded-full bg-[#2E7D32] text-white shadow-lift transition hover:scale-105 hover:bg-fresh-green motion-reduce:transition-none lg:hidden" style="bottom:max(1rem,env(safe-area-inset-bottom))"><?php echo njc_icon( 'whatsapp', 'size-7' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 <?php wp_footer(); ?>
 </body>
 </html>

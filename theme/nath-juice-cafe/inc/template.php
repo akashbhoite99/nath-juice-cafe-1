@@ -108,11 +108,14 @@ function njc_nav_links() {
 		'best-sellers' => 'Menu',
 		'why-us'       => 'Why Us',
 		'reviews'      => 'Reviews',
-		'visit'        => 'Visit',
-		'contact'      => 'Contact',
+		'franchise'    => 'Franchise',
+		'contact'      => 'Visit & Contact',
 	);
 	if ( ! njc_reviews() ) {
 		unset( $links['reviews'] );
+	}
+	if ( ! njc_opt( 'franchise_title' ) ) {
+		unset( $links['franchise'] );
 	}
 	$out = array();
 	foreach ( $links as $id => $label ) {

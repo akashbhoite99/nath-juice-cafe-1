@@ -4,7 +4,7 @@
 defined( 'ABSPATH' ) || exit;
 
 get_header();
-foreach ( array( 'hero', 'menu', 'why-us', 'reviews', 'visit', 'contact' ) as $njc_part ) {
+foreach ( array( 'hero', 'menu', 'why-us', 'reviews', 'franchise', 'contact' ) as $njc_part ) {
 	get_template_part( 'template-parts/' . $njc_part );
 }
 get_footer();

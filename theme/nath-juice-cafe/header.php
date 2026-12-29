@@ -20,7 +20,7 @@
 			<ul class="flex items-center njc-glass rounded-full p-1">
 				<?php foreach ( $njc_links as $njc_href => $njc_label ) : ?>
 					<li class="group relative">
-						<a href="<?php echo esc_url( $njc_href ); ?>"<?php echo 'Home' === $njc_label && is_front_page() ? ' aria-current="true"' : ''; ?> class="flex h-10 items-center gap-1.5 rounded-full px-4 font-medium whitespace-nowrap text-maroon transition-colors duration-300 hover:bg-white/40 aria-[current]:bg-white aria-[current]:shadow-soft xl:px-5">
+						<a href="<?php echo esc_url( $njc_href ); ?>"<?php echo 'Home' === $njc_label && is_front_page() ? ' aria-current="true"' : ''; ?> class="flex h-10 items-center gap-1.5 rounded-full px-2.5 font-medium whitespace-nowrap text-maroon transition-colors duration-300 hover:bg-white/40 aria-[current]:bg-white aria-[current]:shadow-soft xl:px-5">
 							<?php echo esc_html( $njc_label ) . ( 'Menu' === $njc_label ? njc_icon( 'chevron', 'size-4 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180' ) : '' ); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed SVG ?>
 						</a>
 						<?php if ( 'Menu' === $njc_label ) : ?>

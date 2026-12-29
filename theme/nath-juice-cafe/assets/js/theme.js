@@ -62,3 +62,33 @@
     credit.style.setProperty("--my", e.clientY - r.top + "px");
   });
 })();
+
+/* Franchise form: the answers become a WhatsApp message; the visitor presses send there */
+(function () {
+  const form = document.querySelector("[data-njc-enquiry]");
+  if (!form) return;
+  const fields = [...form.querySelectorAll("[data-label]")];
+  const check = (f) => {
+    const value = f.value.trim();
+    const digits = value.replace(/\D/g, "").length;
+    let problem = "";
+    if (f.required && !value) problem = "Please fill in this field.";
+    else if (f.type === "tel" && (/[^\d\s+()-]/.test(value) || digits < 10 || digits > 15)) problem = "Please enter a phone number with at least 10 digits.";
+    f.setCustomValidity(problem);
+  };
+  fields.forEach((f) => {
+    check(f);
+    f.addEventListener("input", () => check(f));
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const lines = fields.filter((f) => f.value.trim()).map((f) => `${f.dataset.label}: ${f.value.trim()}`);
+    const url = `${form.action}?text=${encodeURIComponent([`*${form.elements.text.value}*`, ...lines].join("\n"))}`;
+    form.querySelector("[data-njc-again]").href = url;
+    form.querySelector("[data-njc-sent]").hidden = false;
+    window.open(url, "_blank", "noopener");
+  });
+  // the floating order button would cover the form's own send button on phones
+  const float = document.querySelector("[data-njc-float]");
+  if (float) new IntersectionObserver((e) => float.classList.toggle("invisible", e.at(-1).isIntersecting)).observe(form);
+})();
